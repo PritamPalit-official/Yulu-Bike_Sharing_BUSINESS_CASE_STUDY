@@ -64,7 +64,7 @@ st.markdown("""
         margin-top: 5px;
     }
 </style>
-""", unsafe_allowed_html=True)
+""", unsafe_allow_html=True)
 
 # Data Loading (Cached for performance)
 @st.cache_data
@@ -138,8 +138,8 @@ df_filtered = df_filtered[
 ]
 
 # Page Header
-st.markdown("<div class='main-header'>🚲 Yulu Rental Demand Analyzer</div>", unsafe_allowed_html=True)
-st.markdown("<div class='accent-header'>Operational metrics, hourly demand profiles, and live hypothesis testing sandbox</div>", unsafe_allowed_html=True)
+st.markdown("<div class='main-header'>🚲 Yulu Rental Demand Analyzer</div>", unsafe_allow_html=True)
+st.markdown("<div class='accent-header'>Operational metrics, hourly demand profiles, and live hypothesis testing sandbox</div>", unsafe_allow_html=True)
 
 # ── KPI Cards ─────────────────────────────────────────────────────────────
 col1, col2, col3, col4 = st.columns(4)
@@ -151,7 +151,7 @@ with col1:
         <div class='metric-val'>{total_rentals:,}</div>
         <div class='metric-lbl'>Total Bike Rentals</div>
     </div>
-    """, unsafe_allowed_html=True)
+    """, unsafe_allow_html=True)
 
 with col2:
     avg_rentals = df_filtered["count"].mean() if not df_filtered.empty else 0
@@ -160,7 +160,7 @@ with col2:
         <div class='metric-val'>{avg_rentals:.1f} / hr</div>
         <div class='metric-lbl'>Average Hourly Rentals</div>
     </div>
-    """, unsafe_allowed_html=True)
+    """, unsafe_allow_html=True)
 
 with col3:
     total_registered = df_filtered["registered"].sum() if not df_filtered.empty else 0
@@ -170,7 +170,7 @@ with col3:
         <div class='metric-val'>{reg_pct:.1f}%</div>
         <div class='metric-lbl'>Registered User Share</div>
     </div>
-    """, unsafe_allowed_html=True)
+    """, unsafe_allow_html=True)
 
 with col4:
     total_casual = df_filtered["casual"].sum() if not df_filtered.empty else 0
@@ -180,9 +180,9 @@ with col4:
         <div class='metric-val'>{cas_pct:.1f}%</div>
         <div class='metric-lbl'>Casual User Share</div>
     </div>
-    """, unsafe_allowed_html=True)
+    """, unsafe_allow_html=True)
 
-st.markdown("<br>", unsafe_allowed_html=True)
+st.markdown("<br>", unsafe_allow_html=True)
 
 # Tabs setup
 tab1, tab2, tab3 = st.tabs(["📊 Demand Trends", "🧪 Hypothesis Testing Sandbox", "📂 Data Explorer & Recommendations"])
